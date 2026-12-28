@@ -6,7 +6,7 @@ import streamlit as st
 from db import DB_FILE, get_history, init_db, save_report
 
 import os
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8000/analyze")
+API_BASE_URL = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/")
 
 init_db()
 
@@ -50,10 +50,11 @@ if analyze_clicked:
 
         progress = st.progress(0, text=f"Analyzing 0 / {len(reviews)} reviews...")
 
+        analyzeUrl = f"{API_BASE_URL}/analyze"
         for i, review_text in enumerate(reviews, start=1):
             try:
                 response = requests.post(
-                    API_URL,
+                    analyzeUrl,
                     json={"text": review_text},
                     timeout=30,
                 )
@@ -70,7 +71,7 @@ if analyze_clicked:
             except requests.exceptions.ConnectionError:
                 st.error(
                     "Could not connect to the FastAPI server at "
-                    f"`{API_URL}`. Make sure `api.py` is running "
+                    f"`{analyzeUrl}`. Make sure `api.py` is running "
                     "(e.g., `fastapi dev api.py` or `uvicorn api:app --reload`)."
                 )
                 connection_failed = True
