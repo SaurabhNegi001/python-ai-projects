@@ -5,7 +5,8 @@ import streamlit as st
 
 from db import DB_FILE, get_history, init_db, save_report
 
-API_URL = "http://127.0.0.1:8000/analyze"
+import os
+API_URL = os.getenv("API_URL", "http://127.0.0.1:8000/analyze")
 
 init_db()
 
