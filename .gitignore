@@ -1,0 +1,18 @@
+# Secrets
+.env
+
+# Virtual environments
+.venv/
+venv/
+
+# Python / Jupyter caches
+__pycache__/
+*.py[oc]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Local database & tool/IDE folders
+feedback.db
+.vs/
+.agents/
+.claude/
